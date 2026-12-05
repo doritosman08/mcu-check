@@ -290,6 +290,14 @@ searchInput.addEventListener("input", renderGrid);
 const testProjects = MCU_PROJECTS.filter((p) => !p.excluirTest);
 let quizOrder = testProjects.map((p) => p.id);
 let quizIndex = 0;
+let quizView = "start";
+
+const mqDesktop = window.matchMedia("(hover: hover) and (pointer: fine)");
+function syncDesktop() {
+  document.body.classList.toggle("is-desktop", mqDesktop.matches);
+}
+mqDesktop.addEventListener("change", syncDesktop);
+syncDesktop();
 
 function openQuiz() {
   quiz.hidden = false;
@@ -298,6 +306,7 @@ function openQuiz() {
 }
 
 function renderQuizStart() {
+  quizView = "start";
   const counts = {
     all: testProjects.length,
     pelicula: testProjects.filter((p) => p.tipo === "pelicula").length,
@@ -365,6 +374,7 @@ function quizCardHTML(p) {
 }
 
 function renderQuizCard() {
+  quizView = "card";
   const p = byId[quizOrder[quizIndex]];
   quizBody.innerHTML = quizCardHTML(p);
   const total = quizOrder.length;
@@ -375,6 +385,7 @@ function renderQuizCard() {
 }
 
 function renderQuizSummary() {
+  quizView = "summary";
   const total = quizOrder.length;
   const vistos = quizOrder.filter((id) => seen.has(id)).length;
   const pct = total ? Math.round((vistos / total) * 100) : 0;
@@ -473,6 +484,27 @@ quiz.addEventListener("click", (e) => {
 
 testBtn.addEventListener("click", openQuiz);
 quizClose.addEventListener("click", closeQuiz);
+
+document.addEventListener("keydown", (e) => {
+  if (quiz.hidden || quizView !== "card") return;
+  if (!document.body.classList.contains("is-desktop")) return;
+  if (e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (e.key === "ArrowUp") {
+    e.preventDefault();
+    answerQuiz(true);
+  } else if (e.key === "ArrowDown") {
+    e.preventDefault();
+    answerQuiz(false);
+  } else if (e.key === "ArrowLeft") {
+    e.preventDefault();
+    if (quizIndex > 0) {
+      quizIndex--;
+      renderQuizCard();
+    }
+  } else if (e.key === "Escape") {
+    closeQuiz();
+  }
+});
 
 buildFilters();
 render();

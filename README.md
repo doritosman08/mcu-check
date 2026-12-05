@@ -17,6 +17,7 @@ Aplicación web estática e interactiva para llevar el seguimiento de todo lo qu
 - **Modo Test (`▶ Modo Test`)**:
   - Recorrido tarjeta a tarjeta en pantalla completa para responder `Visto` o `No visto` (con opción `Atrás` para corregir), filtrando entre `Todos`, `Solo películas` o `Solo series`.
   - Excluye automáticamente próximos estrenos marcados con `excluirTest: true` en `data.js`.
+  - En escritorio (ratón/teclado) admite atajos: `↑` Visto, `↓` No visto, `←` Atrás y `Esc` Cerrar.
 - **Diseño cómic / cartelera**:
   - Tema oscuro con acentos de color por fase, sellos de `Visto` y `Animada`, textura sutil de grano en SVG, diseño adaptable a móvil y pósters con respaldo tipográfico automático si falla la carga de imagen.
 
