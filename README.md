@@ -51,9 +51,6 @@ Al ser una aplicación 100 % estática (HTML, CSS y JavaScript vanilla), puedes 
 
    Luego abre `http://localhost:8080` (o el puerto indicado) en tu navegador.
 
-### Despliegue en GitHub Pages
-
-Puedes publicar el repositorio directamente en **GitHub Pages** apuntando a la rama principal (`/` root), sin necesidad de paso de compilación.
 
 ## Actualizar el catálogo o los pósters
 
