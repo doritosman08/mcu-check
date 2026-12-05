@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCU Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://m.media-amazon.com" />
+  <link rel="dns-prefetch" href="https://m.media-amazon.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">MCU</span>
+      <span class="brand-sub">Tracker de maratón</span>
+    </div>
+    <div class="top-actions">
+      <div class="mini-progress">
+        <div class="mini-progress-fill" id="miniFill"></div>
+      </div>
+      <span class="mini-count" id="miniCount">0 / 0</span>
+      <button class="btn btn-reset" id="resetBtn" type="button">Reset</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1 class="hero-title">¿Cuánto <em>MCU</em> has visto?</h1>
+    <p class="hero-sub">Marca lo que ya viste. Tu progreso se guarda solo en este navegador.</p>
+    <button class="btn btn-test" id="testBtn" type="button">▶ Modo Test</button>
+  </section>
+
+  <section class="summary" id="summary">
+    <div class="summary-main">
+      <div class="ring" id="ring" style="--p: 0">
+        <span class="ring-value" id="ringValue">0%</span>
+      </div>
+      <div class="summary-text">
+        <div class="summary-numbers" id="summaryNumbers">0 de 0 vistos</div>
+        <div class="summary-cat" id="summaryCat">Películas 0 · Series 0 · Especiales 0</div>
+      </div>
+    </div>
+    <div class="summary-fases" id="summaryFases"></div>
+    <div class="summary-missing">
+      <div class="summary-missing-title">Te falta por ver</div>
+      <div class="chips" id="missingChips"></div>
+    </div>
+  </section>
+
+  <div class="controls">
+    <div class="search">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input type="text" id="searchInput" placeholder="Buscar proyecto..." autocomplete="off" />
+    </div>
+    <div class="filters">
+      <label class="filter">
+        <span>Fase</span>
+        <select id="faseFilter"></select>
+      </label>
+      <label class="filter">
+        <span>Tipo</span>
+        <select id="tipoFilter"></select>
+      </label>
+      <label class="filter">
+        <span>Estado</span>
+        <select id="estadoFilter"></select>
+      </label>
+    </div>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <footer class="foot">
+    <p>Proyecto fan sin fines comerciales. Los títulos, personajes y marcas pertenecen a Marvel, Disney y sus respectivos dueños. Los pósters se muestran como resultados públicos del CDN de IMDb.</p>
+  </footer>
+
+  <div class="quiz" id="quiz" hidden>
+    <div class="quiz-top">
+      <button class="quiz-close" id="quizClose" type="button" aria-label="Cerrar">✕</button>
+      <div class="quiz-progress"><div class="quiz-progress-fill" id="quizFill"></div></div>
+      <span class="quiz-count" id="quizCount">1 / 60</span>
+    </div>
+    <div class="quiz-body" id="quizBody"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="posters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
