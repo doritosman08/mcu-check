@@ -61,6 +61,6 @@ No existe suite de tests automatizados ni linter configurado en el proyecto. Al 
   Sirve la carpeta localmente (por ejemplo, `python -m http.server` o `npx serve .`) o abre `index.html` en **Brave Browser** (navegador preferido para pruebas locales) y comprueba:
   1. Consola sin errores de JavaScript.
   2. Marcado/desmarcado de tarjetas y persistencia tras recargar (`localStorage` clave `mcu-tracker`).
-  3. Filtros por fase, tipo, estado y búsqueda por título en inglés y español (con y sin tildes).
+  3. Filtros por fase, tipo, año, estado y búsqueda por título en inglés y español (con y sin tildes).
   4. Flujo completo de `▶ Modo Test` (`Todos`, `Solo películas`, `Solo series`, `Atrás`, `Repetir`, `Cerrar`).
   5. Botón `Reset` y adaptación responsive en escritorio y móvil.

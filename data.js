@@ -69,9 +69,9 @@ const MCU_PROJECTS = [
   { id: 69, titulo: "Daredevil: Born Again", sub: "Temporada 2", tituloEs: "Daredevil: Renacer", tipo: "serie", categoria: "marvel-studios", fase: "Fase 6", plataforma: "Disney+", anio: 2026 },
   { id: 70, titulo: "Your Friendly Neighborhood Spider-Man", sub: "T2", tituloEs: "Tu amigable vecino Spider-Man", tipo: "serie", animada: true, categoria: "marvel-studios", fase: "Fase 6", plataforma: "Disney+", anio: 2026 },
   { id: 71, titulo: "Spider-Man: Brand New Day", tituloEs: "Spider-Man: Un nuevo día", tipo: "pelicula", categoria: "peliculas", fase: "Fase 6", plataforma: "Cine", anio: 2026 },
-  { id: 72, titulo: "Avengers: Doomsday", tituloEs: "Vengadores: Doomsday", tipo: "pelicula", categoria: "peliculas", fase: "Fase 6", plataforma: "Cine", anio: 2026, excluirTest: true },
+  { id: 72, titulo: "Avengers: Doomsday", tituloEs: "Vengadores: Doomsday", tipo: "pelicula", categoria: "peliculas", fase: "Fase 6", plataforma: "Cine", anio: 2026 },
   { id: 73, titulo: "Wonder Man", tituloEs: "Wonder Man", tipo: "serie", categoria: "marvel-studios", fase: "Fase 6", plataforma: "Disney+", anio: 2026 },
-  { id: 74, titulo: "VisionQuest", tituloEs: "VisionQuest", tipo: "serie", categoria: "marvel-studios", fase: "Fase 6", plataforma: "Disney+", anio: 2026, excluirTest: true },
+  { id: 74, titulo: "VisionQuest", tituloEs: "VisionQuest", tipo: "serie", categoria: "marvel-studios", fase: "Fase 6", plataforma: "Disney+", anio: 2026 },
   { id: 76, titulo: "Avengers: Secret Wars", tituloEs: "Vengadores: Secret Wars", tipo: "pelicula", categoria: "peliculas", fase: "Fase 6", plataforma: "Cine", anio: 2027, excluirTest: true }
 ];
 

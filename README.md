@@ -13,7 +13,7 @@ Aplicación web estática e interactiva para llevar el seguimiento de todo lo qu
   - Porcentaje global con anillo de progreso, conteo por formato (`Película`, `Serie`, `Especial`), barras desglosadas por fase y listado rápido de títulos pendientes (*Te falta por ver*).
 - **Búsqueda y filtros combinables**:
   - Búsqueda instantánea por título original o en español (insensible a tildes y mayúsculas).
-  - Filtros por **Fase**, **Tipo** (`Película`, `Serie`, `Especial`) y **Estado** (`Todos`, `Vistos`, `Faltantes`).
+  - Filtros por **Fase**, **Tipo** (`Película`, `Serie`, `Especial`), **Año** de estreno y **Estado** (`Todos`, `Vistos`, `Faltantes`).
 - **Modo Test (`▶ Modo Test`)**:
   - Recorrido tarjeta a tarjeta en pantalla completa para responder `Visto` o `No visto` (con opción `Atrás` para corregir), filtrando entre `Todos`, `Solo películas` o `Solo series`.
   - Excluye automáticamente próximos estrenos marcados con `excluirTest: true` en `data.js`.

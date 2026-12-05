@@ -46,6 +46,7 @@ const miniFill = document.getElementById("miniFill");
 const miniCount = document.getElementById("miniCount");
 const faseFilter = document.getElementById("faseFilter");
 const tipoFilter = document.getElementById("tipoFilter");
+const anioFilter = document.getElementById("anioFilter");
 const estadoFilter = document.getElementById("estadoFilter");
 const searchInput = document.getElementById("searchInput");
 const resetBtn = document.getElementById("resetBtn");
@@ -66,6 +67,10 @@ function buildFilters() {
 
   tipoFilter.innerHTML = '<option value="all">Todos</option>' +
     MCU_TIPOS.map((t) => `<option value="${t}">${TIPO_LABEL[t]}</option>`).join("");
+
+  const anios = [...new Set(MCU_PROJECTS.map((p) => p.anio))].sort((a, b) => a - b);
+  anioFilter.innerHTML = '<option value="all">Todos</option>' +
+    anios.map((y) => `<option value="${y}">${y}</option>`).join("");
 
   estadoFilter.innerHTML =
     '<option value="all">Todos</option>' +
@@ -174,12 +179,14 @@ function cardHTML(p, index) {
 function renderGrid() {
   const fase = faseFilter.value;
   const tipo = tipoFilter.value;
+  const anio = anioFilter.value;
   const estado = estadoFilter.value;
   const q = normText(searchInput.value.trim());
 
   const items = MCU_PROJECTS.filter((p) => {
     if (fase !== "all" && p.fase !== fase) return false;
     if (tipo !== "all" && p.tipo !== tipo) return false;
+    if (anio !== "all" && String(p.anio) !== anio) return false;
     if (estado === "seen" && !seen.has(p.id)) return false;
     if (estado === "missing" && seen.has(p.id)) return false;
     if (q && !normText(p.titulo).includes(q) && !normText(p.tituloEs).includes(q)) return false;
@@ -276,6 +283,7 @@ resetBtn.addEventListener("click", () => {
 
 faseFilter.addEventListener("change", renderGrid);
 tipoFilter.addEventListener("change", renderGrid);
+anioFilter.addEventListener("change", renderGrid);
 estadoFilter.addEventListener("change", renderGrid);
 searchInput.addEventListener("input", renderGrid);
 
